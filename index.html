@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Fotográfico | Heyner Duban Peña</title>
+    <style>
+        /* Reset y Estilos Básicos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            line-height: 1.7;
+            padding-bottom: 60px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Navegación */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #fff;
+        }
+
+        /* Contenedor Principal */
+        main {
+            max-width: 1200px;
+            margin: 100px auto 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        /* Sección Hero / Statement */
+        .statement-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .statement-text {
+            font-size: 1.15rem;
+            color: #ccc;
+            text-align: justify;
+            text-justify: inter-word;
+            margin-bottom: 20px;
+        }
+
+        /* Sección Galería */
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .gallery-item {
+            background-color: #111;
+            border: 1px solid #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: #333;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 300px;
+            background-color: #1a1a1a;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Placeholder alternativo si no encuentra la imagen */
+        .image-placeholder {
+            position: absolute;
+            font-size: 0.85rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .item-info {
+            padding: 25px;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .item-description {
+            font-size: 0.9rem;
+            color: #999;
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        /* Sección Sobre Mí */
+        .about-section {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #555;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 60px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 15px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado de Navegación -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Portafolio</div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#sobre-mi">Sobre Mí</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <!-- Declaración de la Obra (Statement) -->
+        <section class="statement-section">
+            <h1>Declaración de la Obra</h1>
+            <p class="statement-text">
+                Exploro el espacio a través del contraste radical y la interacción de la materia. Mi obra se centra en cómo la luz incide sobre las superficies, revelando relieves y texturas que pasan desapercibidos en la cotidianidad.
+            </p>
+            <p class="statement-text">
+                Busco que el espectador se concentre puramente en la riqueza táctil y visual del plano, demostrando cómo la luz y la sombra transforman una superficie plana en un paisaje de volumen y profundidad.
+            </p>
+        </section>
+
+        <!-- Galería de Arte Fotográfico -->
+        <section id="galeria">
+            <h2>Galería</h2>
+            <div class="gallery-grid">
+
+                <!-- Pieza 1 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="1.1.jpeg" alt="Claroscuro Orgánico" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 1.jpeg<br>(Araña)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Claroscuro Orgánico</h3>
+                        <p class="item-description">Una toma en escala de grises que utiliza un contraste radical para resaltar la textura áspera y agrietada del concreto. La iluminación focalizada expone el relieve de la superficie y define la silueta de la araña, convirtiendo el plano en un juego de volúmenes, sombras densas y alta riqueza táctil.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 2 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="2.jpeg" alt="Hawai" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 2.jpeg<br>(Perro)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Hawai</h3>
+                        <p class="item-description">Esta composición en escala de grises yuxtapone la suave textura de la piel oscura del perro con el patrón granular e irregular de la hierba en primer plano. El marcado contraste lumínico define la silueta del animal contra el agua brillante y el complejo contorno de los árboles, convirtiendo una escena cotidiana en una exploración formal de texturas interactuando bajo una iluminación direccional.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 3 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="3.jpeg" alt="Descanso" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 3.jpeg<br>(Negra)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Descanso</h3>
+                        <p class="item-description">Una captura en escala de grises que utiliza una iluminación cenital para confrontar diversas texturas: la suavidad del pelaje del gato, las marcas de la piel en la mano y el patrón estriado del fondo. Los marcados contrastes entre los tonos oscuros y las zonas de luz intensa aíslan las formas, acentuando el volumen y la profundidad táctil de los elementos en el plano.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 4 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="4.jpeg" alt="Suspendido en el Sueño" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 4.jpeg<br>(Mono)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Suspendido en el Sueño</h3>
+                        <p class="item-description">Estudio en escala de grises que explora la interacción entre el patrón orgánico del pelaje atigrado y el diseño gráfico de la tela. La iluminación lateral suaviza la transición hacia el fondo oscuro, destacando el volumen del cuerpo en reposo y creando un contraste de texturas visuales que delimita claramente las formas en el plano.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 5 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="5.jpeg" alt="Geometría del Encierro" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 5.jpeg<br>(Jaula)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Geometría del Encierro</h3>
+                        <p class="item-description">Esta captura en escala de grises analiza la interacción entre texturas industriales y orgánicas dentro de un espacio confinado. Una iluminación cenital difusa expone la rugosidad de los ladrillos, las líneas rígidas de la madera y el plástico, contrastándolos con el plumaje de las aves. La gradación de tonos grises define la profundidad del plano, revelando el relieve del suelo y delimitando cada volumen en una composición de texturas superpuestas.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 6 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="6.jpeg" alt="Toma de Sol" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 6.jpeg<br>(Toma de Sol)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Toma de Sol</h3>
+                        <p class="item-description">Esta captura en escala de grises lleva al límite la interacción lumínica mediante una fuerte luz lateral que sobreexpone el plumaje de las aves, contrastándolo radicalmente con las zonas de sombra densa. La composición resalta la textura irregular del suelo y el relieve lineal de los bloques del fondo, aislando las formas a través de un contraste extremo de iluminación.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 7 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="7.jpeg" alt="Planos Superpuestos" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 7.jpeg<br>(Arbolito)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Planos Superpuestos</h3>
+                        <p class="item-description">Esta imagen en escala de grises explora la interacción de texturas mediante un reflejo que duplica y funde los elementos urbanos y naturales. La iluminación ambiental difusa unifica la rugosidad del pavimento y las líneas rígidas de las rejas con el follaje orgánico de los árboles. La composición crea una superposición de planos donde la luz y la transparencia transforman el espacio en una densa red de texturas visuales.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 8 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="8.jpeg" alt="Contraste Topográfico" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 8.jpeg<br>(Paisaje Día)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Contraste Topográfico</h3>
+                        <p class="item-description">Esta panorámica en escala de grises destaca el contraste entre las líneas rectas y rígidas de la arquitectura urbana en primer plano y las formas orgánicas de las montañas al fondo. Una fuerte iluminación cenital recorta los volúmenes de las edificaciones y se filtra a través de las nubes, creando zonas de luz intensa que revelan la textura densa y escalonada de la ciudad sobre el relieve del paisaje.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 9 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="9.jpeg" alt="Rutina" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 9.jpeg<br>(Ecci)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Rutina</h3>
+                        <p class="item-description">Esta composición urbana en escala de grises utiliza un plano contrapicado bajo para destacar el relieve lineal y la textura empedrada del suelo en primer plano. La iluminación cenital difusa unifica la rugosidad del asfalto, las fachadas de los edificios y las siluetas de los vehículos, guiando la mirada hacia las estructuras verticales del fondo y la forma orgánica de la montaña que asoma entre la niebla.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 10 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="10.jpeg" alt="Penumbra y Destellos Nocturnos" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 10.jpeg<br>(Puente)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Penumbra y Destellos Nocturnos</h3>
+                        <p class="item-description">Esta nocturna en escala de grises confronta las líneas rígidas y reflectantes de la infraestructura en primer plano con la textura densa del cielo nublado. El marcado contraste aísla la geometría metálica a través de puntos de iluminación artificial dispersos, transformando el paisaje nocturno en un juego formal de volúmenes oscuros, sombras profundas y sutiles relieves lineales.</p>
+                    </div>
+                </div>
+
+                <!-- Pieza 11 -->
+                <div class="gallery-item">
+                    <div class="image-container">
+                        <img src="11.jpeg" alt="Fachada" onerror="this.style.opacity='0';">
+                        <div class="image-placeholder">Remplazar con: 11.jpeg<br>(Fachada)</div>
+                    </div>
+                    <div class="item-info">
+                        <h3 class="item-title">Fachada</h3>
+                        <p class="item-description">Esta composición nocturna en escala de grises utiliza un plano contrapicado para enfatizar la geometría rígida y ortogonal de las ventanas. El contraste radical aísla la estructura del edificio contra la penumbra del cielo superior, mientras que la iluminación interna proyectada convierte la fachada en un juego de volúmenes estáticos, líneas de cables cruzados y diversas texturas de vidrio y concreto.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sección Sobre Mí -->
+        <section id="sobre-mi">
+            <h2>Sobre Mí</h2>
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="BIO.jpeg" alt="Heyner Duban Peña" onerror="this.src='BIO.jpeg';">
+                </div>
+                <div class="about-content">
+                    <p class="about-text">
+                        Me enfoco en el desarrollo de proyectos independientes y el análisis técnico. Divido mi tiempo entre resolver problemas prácticos con lógica estructurada y explorar la edición audiovisual, el entretenimiento y la creación de contenido. Esto, sumado a un interés genuino por aprender, me impulsa a moverme en diferentes áreas, buscando siempre un equilibrio entre la precisión del día a día y el desarrollo autónomo de mis propias ideas.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p>&copy; 2026 Portafolio de Fotografía. Desarrollado con precisión y estructura.</p>
+    </footer>
+
+</body>
+</html>
